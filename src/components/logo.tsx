@@ -1,35 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
-import logoFull from "../../public/logo-full.png";
-import logoMark from "../../public/logo-mark.png";
+import logo from "../../public/images/brand/laamin-logo-white.png";
 import { site } from "@/data/site";
 
+// The PNG is 1000x700 with empty space around the artwork. These styles crop
+// that space in CSS, so the file itself stays untouched.
+const CROP = { width: "126.74%", left: "-13.81%", top: "-97.32%" };
+// Hides only the tagline, for the header.
+const HIDE_TAGLINE = "polygon(0 0, 100% 0, 100% 58.6%, 29.8% 58.6%, 29.8% 100%, 0 100%)";
+
 /**
- * LAAMIN logo, taken from the company proposal. The artwork is white and sky
- * blue, so it must sit on a navy background.
+ * Official LAAMIN logo (white, for dark backgrounds).
+ * header: symbol + name. full: with tagline, used in the footer.
  */
 export function Logo({ variant = "header" }: { variant?: "header" | "full" }) {
-  if (variant === "full") {
-    return (
-      <Link href="/" aria-label={`${site.legalName} — home`} className="inline-block">
-        <Image src={logoFull} alt={site.name} className="h-28 w-auto" sizes="140px" />
-      </Link>
-    );
-  }
+  const isHeader = variant === "header";
 
   return (
     <Link
       href="/"
       aria-label={`${site.legalName} — home`}
-      className="inline-flex items-center gap-3.5"
+      className={`relative block aspect-[789/224] shrink-0 origin-left overflow-hidden rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+        isHeader ? "w-40 sm:w-48" : "w-80 max-w-full"
+      }`}
+      // header logo shrinks slightly as the navbar floats (--p comes from Header)
+      style={isHeader ? { scale: "calc(1 - var(--p, 0) * 0.08)" } : undefined}
     >
-      <Image src={logoMark} alt="" priority className="h-11 w-auto" sizes="32px" />
-      <span className="leading-none">
-        <span className="block font-display text-lg tracking-[0.12em] text-white">{site.name}</span>
-        <span className="mt-1.5 block whitespace-nowrap text-[0.5625rem] font-medium uppercase tracking-[0.16em] text-navy-300 sm:text-[0.625rem] sm:tracking-[0.2em]">
-          {site.tagline}
-        </span>
-      </span>
+      <Image
+        src={logo}
+        alt=""
+        priority={isHeader}
+        className="absolute h-auto max-w-none"
+        style={{ ...CROP, clipPath: isHeader ? HIDE_TAGLINE : undefined }}
+        sizes={isHeader ? "(min-width: 640px) 244px, 203px" : "406px"}
+      />
     </Link>
   );
 }

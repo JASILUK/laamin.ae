@@ -15,8 +15,8 @@ export const site = {
   legalName: "LAAMIN BUSINESS SET UP SERVICES L.L.C",
   tagline: "Business Set Up Services L.L.C",
   description: "Business setup, PRO services, visa processing and document clearing support in Dubai and across the UAE.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
-  email: process.env.NEXT_PUBLIC_COMPANY_EMAIL ?? "info.laamin@gmail.com",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://laaminuae.com").replace(/\/$/, ""),
+    email: process.env.NEXT_PUBLIC_COMPANY_EMAIL ?? "info.laamin@gmail.com",
   phones: [
     {
       display: process.env.NEXT_PUBLIC_PHONE_1_DISPLAY ?? "+971 56 167 3832",
